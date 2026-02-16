@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoftSaz - دانلود نرم افزار (Clone)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Vazirmatn', sans-serif; 
+            background: #f3f4f6;
+        }
+        .gradient-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .gradient-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .gradient-dark {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.15);
+        }
+        .nav-item {
+            position: relative;
+        }
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s;
+        }
+        .nav-item:hover::after {
+            width: 100%;
+        }
+        .sidebar-item:hover {
+            background: linear-gradient(90deg, rgba(102, 126, 234, 0.1), transparent);
+            border-right: 3px solid #667eea;
+        }
+        .download-btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            transition: all 0.3s;
+        }
+        .download-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+        }
+        .search-focus:focus {
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            border-color: #667eea;
+        }
+        .category-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .rating-stars {
+            color: #fbbf24;
+        }
+        .new-badge {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+        .update-badge {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        }
+        .popular-badge {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        .persian-number {
+            font-feature-settings: "numr";
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Top Bar -->
+    <div class="gradient-primary text-white py-2 text-sm">
+        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <span><i class="fas fa-envelope ml-2"></i> support@softsaz.ir</span>
+                <span><i class="fas fa-phone ml-2"></i> ۰۲۱-۱۲۳۴۵۶۷۸</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="#" class="hover:text-yellow-300 transition"><i class="fab fa-telegram text-lg"></i></a>
+                <a href="#" class="hover:text-pink-400 transition"><i class="fab fa-instagram text-lg"></i></a>
+                <a href="#" class="hover:text-blue-400 transition"><i class="fab fa-twitter text-lg"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="glass-effect sticky top-0 z-50 shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between gap-4">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 gradient-primary rounded-xl flex items-center justify-center text-white text-2xl shadow-lg">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold gradient-primary bg-clip-text text-transparent">سافت‌ساز</h1>
+                        <p class="text-xs text-gray-500">دانلود نرم افزار</p>
+                    </div>
+                </div>
+
+                <!-- Search -->
+                <div class="flex-1 max-w-2xl">
+                    <div class="relative">
+                        <input type="text" placeholder="نرم افزار مورد نظر خود را جستجو کنید..." 
+                               class="w-full pr-12 pl-4 py-3 rounded-full border-2 border-gray-200 search-focus outline-none text-right bg-gray-50">
+                        <button class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-purple-600 transition">
+                            <i class="fas fa-search text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- User Actions -->
+                <div class="flex items-center gap-3">
+                    <button class="px-4 py-2 rounded-full border-2 border-purple-600 text-purple-600 hover:bg-purple-600 hover:text-white transition font-medium">
+                        <i class="fas fa-user ml-2"></i>ورود
+                    </button>
+                    <button class="px-4 py-2 rounded-full gradient-primary text-white hover:shadow-lg transition font-medium">
+                        <i class="fas fa-user-plus ml-2"></i>ثبت نام
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="border-t border-gray-100 bg-white/50">
+            <div class="max-w-7xl mx-auto px-4">
+                <ul class="flex items-center gap-8 py-3 text-sm font-medium overflow-x-auto scrollbar-hide">
+                    <li><a href="#" class="nav-item text-purple-600 font-bold">صفحه اصلی</a></li>
+                    <li><a href="#" class="nav-item hover:text-purple-600 transition">نرم افزار ویندوز</a></li>
+                    <li><a href="#" class="nav-item hover:text-purple-600 transition">نرم افزار اندروید</a></li>
+                    <li><a href="#" class="nav-item hover:text-purple-600 transition">نرم افزار مک</a></li>
+                    <li><a href="#" class="nav-item hover:text-purple-600 transition">بازی کامپیوتر</a></li>
+                    <li><a href="#" class="nav-item hover:text-purple-600 transition">گرافیک</a></li>
+                    <li><a href="#" class="nav-item hover:text-purple-600 transition">موبایل</a></li>
+                    <li><a href="#" class="nav-item hover:text-purple-600 transition">مکالمه</a></li>
+                    <li><a href="#" class="nav-item hover:text-purple-600 transition">آموزش</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 py-6 flex gap-6">
+        
+        <!-- Sidebar -->
+        <aside class="w-64 hidden lg:block flex-shrink-0">
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden sticky top-24">
+                <div class="p-4 gradient-primary text-white font-bold flex items-center gap-2">
+                    <i class="fas fa-th-large"></i>
+                    دسته بندی نرم افزارها
+                </div>
+                <ul class="divide-y divide-gray-100">
+                    <li><a href="#" class="sidebar-item flex items-center justify-between p-4 hover:bg-gray-50 transition text-gray-700">
+                        <span class="flex items-center gap-3"><i class="fas fa-windows text-blue-500 w-5"></i>ویندوز</span>
+                        <span class="text-xs bg-gray-100 px-2 py-1 rounded-full">۱۲۵۰</span>
+                    </a></li>
+                    <li><a href="#" class="sidebar-item flex items-center justify-between p-4 hover:bg-gray-50 transition text-gray-700">
+                        <span class="flex items-center gap-3"><i class="fab fa-android text-green-500 w-5"></i>اندروید</span>
+                        <span class="text-xs bg-gray-100 px-2 py-1 rounded-full">۸۹۰</span>
+                    </a></li>
+                    <li><a href="#" class="sidebar-item flex items-center justify-between p-4 hover:bg-gray-50 transition text-gray-700">
+                        <span class="flex items-center gap-3"><i class="fab fa-apple text-gray-800 w-5"></i>مک</span>
+                        <span class="text-xs bg-gray-100 px-2 py-1 rounded-full">۴۵۰</span>
+                    </a></li>
+                    <li><a href="#" class="sidebar-item flex items-center justify-between p-4 hover:bg-gray-50 transition text-gray-700">
+                        <span class="flex items-center gap-3"><i class="fas fa-gamepad text-purple-500 w-5"></i>بازی</span>
+                        <span class="text-xs bg-gray-100 px-2 py-1 rounded-full">۳۲۰</span>
+                    </a></li>
+                    <li><a href="#" class="sidebar-item flex items-center justify-between p-4 hover:bg-gray-50 transition text-gray-700">
+                        <span class="flex items-center gap-3"><i class="fas fa-paint-brush text-pink-500 w-5"></i>گرافیک</span>
+                        <span class="text-xs bg-gray-100 px-2 py-1 rounded-full">۲۸۰</span>
+                    </a></li>
+                    <li><a href="#" class="sidebar-item flex items-center justify-between p-4 hover:bg-gray-50 transition text-gray-700">
+                        <span class="flex items-center gap-3"><i class="fas fa-shield-alt text-red-500 w-5"></i>امنیت</span>
+                        <span class="text-xs bg-gray-100 px-2 py-1 rounded-full">۱۹۰</span>
+                    </a></li>
+                    <li><a href="#" class="sidebar-item flex items-center justify-between p-4 hover:bg-gray-50 transition text-gray-700">
+                        <span class="flex items-center gap-3"><i class="fas fa-wrench text-orange-500 w-5"></i>کاربردی</span>
+                        <span class="text-xs bg-gray-100 px-2 py-1 rounded-full">۵۶۰</span>
+                    </a></li>
+                    <li><a href="#" class="sidebar-item flex items-center justify-between p-4 hover:bg-gray-50 transition text-gray-700">
+                        <span class="flex items-center gap-3"><i class="fas fa-graduation-cap text-teal-500 w-5"></i>آموزشی</span>
+                        <span class="text-xs bg-gray-100 px-2 py-1 rounded-full">۲۳۰</span>
+                    </a></li>
+                </ul>
+            </div>
+
+            <!-- Popular Tags -->
+            <div class="mt-6 bg-white rounded-2xl shadow-sm border border-gray-100 p-4 sticky top-[28rem]">
+                <h3 class="font-bold text-gray-800 mb-4 flex items-center gap-2">
+                    <i class="fas fa-tags text-purple-600"></i>
+                    برچسب های محبوب
+                </h3>
+                <div class="flex flex-wrap gap-2">
+                    <a href="#" class="text-xs px-3 py-1 bg-gray-100 hover:bg-purple-100 hover:text-purple-600 rounded-full transition">آنتی ویروس</a>
+                    <a href="#" class="text-xs px-3 py-1 bg-gray-100 hover:bg-purple-100 hover:text-purple-600 rounded-full transition">مرورگر</a>
+                    <a href="#" class="text-xs px-3 py-1 bg-gray-100 hover:bg-purple-100 hover:text-purple-600 rounded-full transition">پلیر</a>
+                    <a href="#" class="text-xs px-3 py-1 bg-gray-100 hover:bg-purple-100 hover:text-purple-600 rounded-full transition">فشرده ساز</a>
+                    <a href="#" class="text-xs px-3 py-1 bg-gray-100 hover:bg-purple-100 hover:text-purple-600 rounded-full transition">ادیت ویدیو</a>
+                    <a href="#" class="text-xs px-3 py-1 bg-gray-100 hover:bg-purple-100 hover:text-purple-600 rounded-full transition">فتوشاپ</a>
+                    <a href="#" class="text-xs px-3 py-1 bg-gray-100 hover:bg-purple-100 hover:text-purple-600 rounded-full transition">آفیس</a>
+                    <a href="#" class="text-xs px-3 py-1 bg-gray-100 hover:bg-purple-100 hover:text-purple-600 rounded-full transition">مسیریاب</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1">
+            
+            <!-- Hero Slider -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-purple-200 rounded-full -mr-32 -mt-32 opacity-50"></div>
+                <div class="absolute bottom-0 left-0 w-48 h-48 bg-blue-200 rounded-full -ml-24 -mb-24 opacity-50"></div>
+                
+                <div class="relative z-10 flex items-center justify-between">
+                    <div class="flex-1">
+                        <span class="inline-block px-3 py-1 bg-red-100 text-red-600 rounded-full text-xs font-bold mb-3">پیشنهاد ویژه</span>
+                        <h2 class="text-3xl font-bold text-gray-800 mb-2">دانلود Windows 11</h2>
+                        <p class="text-gray-600 mb-4">جدیدترین نسخه ویندوز ۱۱ با تمامی آپدیت ها و فعال ساز</p>
+                        <div class="flex items-center gap-4">
+                            <button class="download-btn px-6 py-3 rounded-full text-white font-bold flex items-center gap-2">
+                                <i class="fas fa-download"></i>
+                                دانلود رایگان
+                            </button>
+                            <span class="text-sm text-gray-500"><i class="fas fa-eye ml-1"></i> ۱۲,۵۴۰ بازدید</span>
+                        </div>
+                    </div>
+                    <div class="hidden md:block w-48 h-48 bg-gradient-to-br from-blue-400 to-purple-600 rounded-2xl flex items-center justify-center text-white text-6xl shadow-2xl animate-float">
+                        <i class="fab fa-windows"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="flex items-center gap-4 mb-6 overflow-x-auto pb-2 scrollbar-hide">
+                <button class="px-6 py-2 rounded-full gradient-primary text-white font-medium whitespace-nowrap shadow-md">
+                    <i class="fas fa-fire ml-2"></i>محبوب ترین ها
+                </button>
+                <button class="px-6 py-2 rounded-full bg-white text-gray-600 hover:bg-gray-50 border border-gray-200 font-medium whitespace-nowrap transition">
+                    <i class="fas fa-clock ml-2"></i>جدیدترین ها
+                </button>
+                <button class="px-6 py-2 rounded-full bg-white text-gray-600 hover:bg-gray-50 border border-gray-200 font-medium whitespace-nowrap transition">
+                    <i class="fas fa-star ml-2"></i>برترین ها
+                </button>
+                <button class="px-6 py-2 rounded-full bg-white text-gray-600 hover:bg-gray-50 border border-gray-200 font-medium whitespace-nowrap transition">
+                    <i class="fas fa-sync ml-2"></i>بروزرسانی شده
+                </button>
+            </div>
+
+            <!-- Software Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 mb-8" id="softwareGrid">
+                <!-- Software cards will be inserted here -->
+            </div>
+
+            <!-- Pagination -->
+            <div class="flex justify-center items-center gap-2 mb-8">
+                <button class="w-10 h-10 rounded-lg border border-gray-200 hover:bg-purple-50 hover:text-purple-600 hover:border-purple-200 transition flex items-center justify-center">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <button class="w-10 h-10 rounded-lg gradient-primary text-white font-bold">۱</button>
+                <button class="w-10 h-10 rounded-lg border border-gray-200 hover:bg-purple-50 hover:text-purple-600 hover:border-purple-200 transition font-medium">۲</button>
+                <button class="w-10 h-10 rounded-lg border border-gray-200 hover:bg-purple-50 hover:text-purple-600 hover:border-purple-200 transition font-medium">۳</button>
+                <span class="text-gray-400">...</span>
+                <button class="w-10 h-10 rounded-lg border border-gray-200 hover:bg-purple-50 hover:text-purple-600 hover:border-purple-200 transition font-medium">۱۰</button>
+                <button class="w-10 h-10 rounded-lg border border-gray-200 hover:bg-purple-50 hover:text-purple-600 hover:border-purple-200 transition flex items-center justify-center">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+
+            <!-- Special Section: Editor's Choice -->
+            <div class="bg-gradient-to-r from-purple-600 to-blue-600 rounded-2xl p-6 mb-8 text-white relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-full bg-[url('data:image/svg+xml,%3Csvg width=\"60\" height=\"60\" viewBox=\"0 0 60 60\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cg fill=\"none\" fill-rule=\"evenodd\"%3E%3Cg fill=\"%23ffffff\" fill-opacity=\"0.05\"%3E%3Cpath d=\"M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-20"></div>
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-2xl font-bold flex items-center gap-2">
+                            <i class="fas fa-crown text-yellow-400"></i>
+                            انتخاب سردبیر
+                        </h3>
+                        <a href="#" class="text-sm hover:text-yellow-300 transition">مشاهده همه <i class="fas fa-arrow-left mr-1"></i></a>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="editorChoice">
+                        <!-- Editor's choice items -->
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 pt-16 pb-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 gradient-primary rounded-lg flex items-center justify-center text-white">
+                            <i class="fas fa-download"></i>
+                        </div>
+                        <span class="text-xl font-bold text-white">سافت‌ساز</span>
+                    </div>
+                    <p class="text-sm leading-relaxed mb-4">
+                        مرجع دانلود رایگان نرم افزار، بازی و اپلیکیشن برای ویندوز، اندروید و مک. تمامی نرم افزارها تست شده و بدون ویروس هستند.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-blue-600 transition"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-pink-600 transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-blue-400 transition"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">دسترسی سریع</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-purple-400 transition">صفحه اصلی</a></li>
+                        <li><a href="#" class="hover:text-purple-400 transition">نرم افزار ویندوز</a></li>
+                        <li><a href="#" class="hover:text-purple-400 transition">نرم افزار اندروید</a></li>
+                        <li><a href="#" class="hover:text-purple-400 transition">بازی کامپیوتر</a></li>
+                        <li><a href="#" class="hover:text-purple-400 transition">درخواست نرم افزار</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">راهنما</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-purple-400 transition">نحوه دانلود</a></li>
+                        <li><a href="#" class="hover:text-purple-400 transition">فعال سازی</a></li>
+                        <li><a href="#" class="hover:text-purple-400 transition">گزارش مشکل</a></li>
+                        <li><a href="#" class="hover:text-purple-400 transition">تماس با ما</a></li>
+                        <li><a href="#" class="hover:text-purple-400 transition">درباره ما</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">خبرنامه</h4>
+                    <p class="text-sm mb-4">از جدیدترین نرم افزارها مطلع شوید</p>
+                    <div class="flex">
+                        <input type="email" placeholder="ایمیل شما" class="flex-1 bg-gray-800 border border-gray-700 rounded-r-lg px-4 py-2 text-sm focus:outline-none focus:border-purple-500 text-right">
+                        <button class="bg-purple-600 text-white px-4 py-2 rounded-l-lg hover:bg-purple-700 transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+                <p>تمامی حقوق محفوظ است © ۱۴۰۳ سافت‌ساز</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white transition">قوانین و مقررات</a>
+                    <a href="#" class="hover:text-white transition">حریم خصوصی</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Software Database (Mock Data)
+        const softwareData = [
+            {
+                id: 1,
+                name: "WinRAR",
+                version: "6.24",
+                size: "3.2 MB",
+                downloads: "125K",
+                rating: 4.8,
+                image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=300&h=200&fit=crop",
+                category: "کاربردی",
+                badge: "update",
+                desc: "قویترین نرم افزار فشرده سازی فایل"
+            },
+            {
+                id: 2,
+                name: "Google Chrome",
+                version: "120.0",
+                size: "85 MB",
+                downloads: "450K",
+                rating: 4.6,
+                image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=300&h=200&fit=crop",
+                category: "اینترنت",
+                badge: "popular",
+                desc: "سریعترین مرورگر وب جهان"
+            },
+            {
+                id: 3,
+                name: "Adobe Photoshop",
+                version: "2024",
+                size: "2.8 GB",
+                downloads: "89K",
+                rating: 4.9,
+                image: "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=300&h=200&fit=crop",
+                category: "گرافیک",
+                badge: "new",
+                desc: "حرفه ای ترین نرم افزار ویرایش تصویر"
+            },
+            {
+                id: 4,
+                name: "VLC Media Player",
+                version: "3.0.20",
+                size: "40 MB",
+                downloads: "230K",
+                rating: 4.7,
+                image: "https://images.unsplash.com/photo-1614680376593-902f74cf0d41?w=300&h=200&fit=crop",
+                category: "مولتی مدیا",
+                badge: "popular",
+                desc: "پخش کننده صوتی و تصویری همه کاره"
+            },
+            {
+                id: 5,
+                name: "Microsoft Office",
+                version: "2021",
+                size: "4.2 GB",
+                downloads: "340K",
+                rating: 4.8,
+                image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=300&h=200&fit=crop",
+                category: "آفیس",
+                badge: "update",
+                desc: "پکیج کامل آفیس با فعال ساز"
+            },
+            {
+                id: 6,
+                name: "Kaspersky",
+                version: "21.3",
+                size: "180 MB",
+                downloads: "67K",
+                rating: 4.5,
+                image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=300&h=200&fit=crop",
+                category: "امنیتی",
+                badge: "new",
+                desc: "آنتی ویروس قدرتمند کسپرسکی"
+            },
+            {
+                id: 7,
+                name: "Internet Download Manager",
+                version: "6.42",
+                size: "12 MB",
+                downloads: "520K",
+                rating: 4.9,
+                image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=300&h=200&fit=crop",
+                category: "اینترنت",
+                badge: "popular",
+                desc: "مدیریت دانلود با سرعت بالا"
+            },
+            {
+                id: 8,
+                name: "Adobe Premiere",
+                version: "2024",
+                size: "1.8 GB",
+                downloads: "45K",
+                rating: 4.7,
+                image: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=300&h=200&fit=crop",
+                category: "گرافیک",
+                badge: "new",
+                desc: "حرفه ای ترین نرم افزار ادیت ویدیو"
+            },
+            {
+                id: 9,
+                name: "Telegram Desktop",
+                version: "4.14",
+                size: "45 MB",
+                downloads: "180K",
+                rating: 4.6,
+                image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=300&h=200&fit=crop",
+                category: "مکالمه",
+                badge: "update",
+                desc: "نسخه دسکتاپ تلگرام"
+            }
+        ];
+
+        const editorChoice = [
+            { name: "Windows 11 Pro", image: "https://images.unsplash.com/photo-1624571409412-1f253e1ecc89?w=300&h=200&fit=crop", size: "5.4 GB", downloads: "1.2M" },
+            { name: "Office 2024", image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=300&h=200&fit=crop", size: "4.1 GB", downloads: "890K" },
+            { name: "Photoshop 2024", image: "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=300&h=200&fit=crop", size: "2.9 GB", downloads: "650K" }
+        ];
+
+        // Render Software Cards
+        function renderSoftware() {
+            const container = document.getElementById('softwareGrid');
+            
+            container.innerHTML = softwareData.map(soft => `
+                <div class="card-hover bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden group">
+                    <div class="relative">
+                        <img src="${soft.image}" alt="${soft.name}" class="w-full h-40 object-cover">
+                        ${soft.badge === 'new' ? '<span class="new-badge absolute top-3 right-3 text-white text-xs font-bold px-3 py-1 rounded-full">جدید</span>' : ''}
+                        ${soft.badge === 'update' ? '<span class="update-badge absolute top-3 right-3 text-white text-xs font-bold px-3 py-1 rounded-full">بروزرسانی</span>' : ''}
+                        ${soft.badge === 'popular' ? '<span class="popular-badge absolute top-3 right-3 text-white text-xs font-bold px-3 py-1 rounded-full">محبوب</span>' : ''}
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
+                            <span class="text-white text-xs font-medium bg-white/20 backdrop-blur px-2 py-1 rounded">${soft.category}</span>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex items-start justify-between mb-2">
+                            <div>
+                                <h3 class="font-bold text-gray-800 text-lg mb-1 group-hover:text-purple-600 transition">${soft.name}</h3>
+                                <p class="text-xs text-gray-500">${soft.desc}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-1 mb-3 rating-stars text-sm">
+                            ${Array(5).fill(0).map((_, i) => 
+                                i < Math.floor(soft.rating) ? '<i class="fas fa-star"></i>' : 
+                                i < soft.rating ? '<i class="fas fa-star-half-alt"></i>' : 
+                                '<i class="far fa-star"></i>'
+                            ).join('')}
+                            <span class="text-gray-400 text-xs mr-1">(${soft.rating})</span>
+                        </div>
+
+                        <div class="flex items-center justify-between text-xs text-gray-500 mb-4 bg-gray-50 p-2 rounded-lg">
+                            <span class="flex items-center gap-1"><i class="fas fa-code-branch text-purple-500"></i> ${soft.version}</span>
+                            <span class="flex items-center gap-1"><i class="fas fa-hdd text-blue-500"></i> ${soft.size}</span>
+                            <span class="flex items-center gap-1"><i class="fas fa-download text-green-500"></i> ${soft.downloads}</span>
+                        </div>
+
+                        <button class="w-full download-btn py-2.5 rounded-xl text-white font-bold text-sm flex items-center justify-center gap-2">
+                            <i class="fas fa-download"></i>
+                            دانلود رایگان
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Editor's Choice
+        function renderEditorChoice() {
+            const container = document.getElementById('editorChoice');
+            container.innerHTML = editorChoice.map(item => `
+                <div class="bg-white/10 backdrop-blur rounded-xl p-4 flex items-center gap-4 hover:bg-white/20 transition cursor-pointer">
+                    <img src="${item.image}" class="w-20 h-20 rounded-lg object-cover" alt="${item.name}">
+                    <div>
+                        <h4 class="font-bold text-white mb-1">${item.name}</h4>
+                        <div class="text-blue-200 text-sm flex items-center gap-3">
+                            <span><i class="fas fa-hdd ml-1"></i>${item.size}</span>
+                            <span><i class="fas fa-download ml-1"></i>${item.downloads}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSoftware();
+            renderEditorChoice();
+        });
+    </script>
+</body>
+</html>
